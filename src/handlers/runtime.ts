@@ -23,12 +23,9 @@ export function getRuntimeErrors(devToolsClient: DevToolsClient) {
 
 export function evaluateScript(script: string): Promise<any> {
     return new Promise((resolve, reject) => {
-        try {
-            const result = eval(script);
-            resolve(result);
-        } catch (error) {
-            reject(error instanceof Error ? error : new Error(String(error)));
-        }
+        // SECURITY: Never use eval() in production - this is a placeholder
+        // Script evaluation should be done via Chrome DevTools Protocol only
+        reject(new Error('Direct script evaluation disabled for security. Use executeScript via DevToolsClient instead.'));
     });
 }
 
